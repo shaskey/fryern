@@ -1,0 +1,44 @@
+/* A3 portrait poster. Every service summary is shown, interactive content is hidden.
+   Layout budget (usable page height 400mm): title ~30mm, 6 x 50mm sections, 5 x 3mm gaps, footer ~24mm. */
+@page { size: A3 portrait; margin: 10mm; }
+
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+html, body { background: #fff; font-size: 12pt; line-height: 1.3; }
+
+.topbar, .site-header, .site-footer, .quick-links, .screen-only, .skip-link, .find, .cue, .noscript { display: none !important; }
+
+.wrap { max-width: none; padding: 0; }
+.poster { padding: 0; }
+
+.poster-title { margin: 0 0 4mm; }
+h1 { font-size: 31pt; white-space: nowrap; }
+.tagline { font-size: 20pt; margin-top: 1mm; }
+
+.services { display: block; }
+.service { display: flex; height: 50mm; margin-bottom: 3mm; overflow: visible; border-width: 1.5mm; border-radius: 4mm; break-inside: avoid; }
+.service-heading { flex: 0 0 48%; display: flex; }
+.panel, .panel[hidden] { display: flex !important; flex-direction: column; justify-content: center; flex: 1; padding: 2mm 5mm; }
+
+.tile { display: flex; flex-direction: column; justify-content: center; gap: 2mm; padding: 2mm 5mm; filter: none; }
+.tile-head { gap: 5mm; }
+.icon { width: 22mm; height: 22mm; }
+.icon svg { width: 14mm; height: 14mm; }
+.name { font-size: 24pt; }
+.headline { font-size: 15pt; }
+.badge { font-size: 10.5pt; padding: 0 2.5mm; }
+.tile-foot { margin-top: 0; }
+.summary { font-size: 13pt; flex-basis: auto; }
+
+.service.featured { border-width: 2mm; }
+.service.featured .tile { padding: 2mm 5mm; }
+
+.poster-body { margin: 0; }
+.list-label { font-size: 12pt; margin-bottom: 1mm; }
+.examples { font-size: 12pt; columns: 2; column-gap: 5mm; margin: 0 0 2mm; padding-left: 5mm; }
+.examples li { margin-bottom: 0.5mm; }
+.advice { font-size: 11.5pt; padding: 1.5mm 3mm; border-left-width: 4px; }
+
+.poster-footer { margin-top: 4mm; padding: 4mm; font-size: 15pt; break-inside: avoid; }
+
+a { color: inherit; text-decoration: none; }
